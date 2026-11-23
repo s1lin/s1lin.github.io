@@ -76,15 +76,17 @@ PARTS = ("input", "output", "cacheRead", "cacheWrite")
 # them: a company to a hue, its models in shades of it (TokenSkyline.tsx).
 # Claude is named model by model; the first pattern a model id matches wins,
 # and anything none matches is Other. Keep the order fixed, so a model keeps
-# its colour as the counts change.
+# its colour as the counts change. Fable matches with or without "claude-" and
+# with a dot or a dash, and a Fable no row names yet counts as Claude, not Other.
 FAMILIES = (
     ("GPT-5", "OpenAI", r"^gpt-5|codex"),
     ("GPT-6", "OpenAI", r"^gpt-6"),
     ("Claude Opus 5.5", "Anthropic", r"claude-opus-5[-.]5"),
     ("Claude Opus 5", "Anthropic", r"claude-opus-5(?![-.]5)"),
     ("Claude Sonnet 5", "Anthropic", r"claude-sonnet-5(?![-.]\d)"),
-    ("Claude Fable 5.1", "Anthropic", r"claude-fable-5-1"),
-    ("Claude, other", "Anthropic", r"claude"),
+    ("Claude Fable 5.2", "Anthropic", r"fable-5[-.]2"),
+    ("Claude Fable 5.1", "Anthropic", r"fable-5[-.]1"),
+    ("Claude, other", "Anthropic", r"claude|fable"),
     ("DeepSeek", "DeepSeek", r"deepseek"),
     ("Qwen", "Alibaba", r"qwen"),
     ("GLM", "Zhipu", r"glm"),

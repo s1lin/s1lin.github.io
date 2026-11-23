@@ -169,13 +169,20 @@ const MAKER_HUE: Record<string, string> = {
 };
 const MAKER_NAME: Record<string, string> = { Zhipu: "Zhipu AI" };
 /**
- * Each model's colour: its company's hue, in its own shade, the first model the
- * strongest and each next a step toward the paper; Other in grey.
+ * A line of models with a step of its company's hue to itself (the owner, 2026-11-23):
+ * Claude Fable, a step away from the paper where Claude's other models step toward
+ * it, so it stands apart from Opus beside it in both themes (site.css --co-2b).
+ */
+const LINE_HUE: [RegExp, string][] = [[/^Claude Fable/, "var(--co-2b)"]];
+const hueOf = (k: number) => LINE_HUE.find(([rx]) => rx.test(T.models[k]))?.[1] ?? MAKER_HUE[T.makers[k]];
+/**
+ * Each model's colour: its company's hue (or its line's), in its own shade, the first
+ * model the strongest and each next a step toward the paper; Other in grey.
  */
 const MODEL_FILL = T.models.map((_, k) => {
-  const hue = MAKER_HUE[T.makers[k]];
+  const hue = hueOf(k);
   if (!hue) return "var(--ink-3)";
-  const kin = T.makers.flatMap((maker, j) => (maker === T.makers[k] ? [j] : []));
+  const kin = T.models.flatMap((_, j) => (hueOf(j) === hue ? [j] : []));
   // Cursor's light green keeps two full tints of its own: a paler one would read as paper.
   if (T.makers[k] === "Cursor") return kin.indexOf(k) === 0 ? "var(--co-8)" : "var(--co-8b)";
   const step = kin.length > 1 ? Math.min(24, 40 / (kin.length - 1)) : 0;
