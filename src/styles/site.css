@@ -459,6 +459,7 @@ figcaption, .cap {
 .tokens .agent-pi { fill: var(--agent-pi); background: var(--agent-pi); }
 .tokens .agent-cursor { fill: var(--agent-cursor); background: var(--agent-cursor); }
 .tokens .agent-copilot { fill: var(--agent-copilot); background: var(--agent-copilot); }
+.tokens .agent-antigravity { fill: var(--agent-antigravity); background: var(--agent-antigravity); }
 .tokens .agent-other { fill: var(--ink-3); background: var(--ink-3); }
 .tokens .kind-cache { fill: var(--kind-cache); background: var(--kind-cache); }
 .tokens .kind-input { fill: var(--ink-2); background: var(--ink-2); }
@@ -471,12 +472,16 @@ figcaption, .cap {
    models in shades of it, mixed toward the paper (MODEL_FILL in TokenSkyline.tsx).
    --co-2b is Claude Fable's (2026-11-23): --co-2 a step away from the paper (62% toward
    ink by day, 56% toward white at night), checked against Opus beside it: normal-vision
-   Delta E 20 light / 16 dark, colour-blind 16.5 / 14.9. */
-.tokens { --co-1: #2a78d6; --co-2: #eb6834; --co-2b: #8d4327; --co-3: #1baf7a; --co-4: #eda100; --co-5: #e87ba4; --co-6: #008300; --co-7: #6250d6; --co-8: #4fcf6e; --co-8b: #2fae52; --agent-cursor: #4fcf6e; --agent-copilot: #e87ba4; }
+   Delta E 20 light / 16 dark, colour-blind 16.5 / 14.9.
+   Google Antigravity (2026-11-26) takes the yellow of the palette's fourth slot as its agent
+   colour, no other agent's: validated with the five agents, no new weak pair (the weakest,
+   Cursor against Pi, was there before). Its models (Gemini 4 Neon, Carbon, Argon, 3.8 Flash)
+   are shades of Google's purple like any company's models. */
+.tokens { --co-1: #2a78d6; --co-2: #eb6834; --co-2b: #8d4327; --co-3: #1baf7a; --co-4: #eda100; --co-5: #e87ba4; --co-6: #008300; --co-7: #6250d6; --co-8: #4fcf6e; --co-8b: #2fae52; --agent-cursor: #4fcf6e; --agent-copilot: #e87ba4; --agent-antigravity: #eda100; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tokens { --co-1: #3987e5; --co-2: #d95926; --co-2b: #eca186; --co-3: #199e70; --co-4: #c98500; --co-5: #d55181; --co-6: #008300; --co-7: #9085e9; --co-8: #48c466; --co-8b: #2b9a49; --agent-cursor: #48c466; --agent-copilot: #d55181; }
+  :root:not([data-theme="light"]) .tokens { --co-1: #3987e5; --co-2: #d95926; --co-2b: #eca186; --co-3: #199e70; --co-4: #c98500; --co-5: #d55181; --co-6: #008300; --co-7: #9085e9; --co-8: #48c466; --co-8b: #2b9a49; --agent-cursor: #48c466; --agent-copilot: #d55181; --agent-antigravity: #c98500; }
 }
-:root[data-theme="dark"] .tokens { --co-1: #3987e5; --co-2: #d95926; --co-2b: #eca186; --co-3: #199e70; --co-4: #c98500; --co-5: #d55181; --co-6: #008300; --co-7: #9085e9; --co-8: #48c466; --co-8b: #2b9a49; --agent-cursor: #48c466; --agent-copilot: #d55181; }
+:root[data-theme="dark"] .tokens { --co-1: #3987e5; --co-2: #d95926; --co-2b: #eca186; --co-3: #199e70; --co-4: #c98500; --co-5: #d55181; --co-6: #008300; --co-7: #9085e9; --co-8: #48c466; --co-8b: #2b9a49; --agent-cursor: #48c466; --agent-copilot: #d55181; --agent-antigravity: #c98500; }
 
 /* By model, under the town: the companies in two columns, each under its mark, every model a bar on one scale. */
 .models { margin: 18px 0 4px; padding-top: 18px; border-top: 0.5px solid var(--rule); }

@@ -9,7 +9,7 @@ nothing else: no providers, model ids, costs or hosts.
 
 Usage:
   python3 -I scripts/token-data.py SOURCE [SOURCE ...] [--sync] [--cursor CSV ...]
-    [--copilot DIR_OR_SSH_URL ...] [--copilot-store DIR]
+    [--copilot DIR_OR_SSH_URL ...] [--copilot-store DIR] [--antigravity DIR ...]
 
 A SOURCE is a path to a cc-switch.db, ssh://user@host[:port]/path/to/cc-switch.db
 for one on another machine (the script runs itself there with python3, so
@@ -39,6 +39,16 @@ difference, and the four kinds are the same as the rest. The CLI prunes old sess
 --copilot-store DIR keeps what each run read, one JSON per session, and a later run merges
 them with what is still there: a session counts once, at the larger of its saved and
 current counts. The agent is "copilot". Priced at the list price of the model.
+
+--antigravity adds Google Antigravity (the agy CLI and the IDE), which cc-switch does not see,
+from the conversation databases it keeps (~/.gemini/antigravity/conversations/<id>.db, or a
+folder of copies of them: Antigravity deletes old conversations, so the owner's store keeps
+copies, wip/s1lin-tokens/antigravity/<host>/). Every *.db under DIR is read, and a model call
+(one gen_metadata row) counts once by (conversation id, idx), so a conversation stored twice,
+or live and stored, is not double counted. A row's usage message (field 1.4) holds input,
+output (thinking and response together), cache write and cache read; Antigravity records no
+cost, so the tokens are priced at the list price of the model from the price tables. The day is
+the UTC day of the step the call ended on. The agent is "antigravity".
 
 Money is the value at API list prices, in US dollars: the cost cc-switch
 recorded, and for rows it left at $0 because its price table lacked the model,
@@ -91,6 +101,10 @@ FAMILIES = (
     ("Qwen", "Alibaba", r"qwen"),
     ("GLM", "Zhipu", r"glm"),
     ("Grok", "xAI", r"grok"),
+    ("Gemini 4 Neon", "Google", r"gemini-4-neon"),
+    ("Gemini 4 Carbon", "Google", r"gemini-4-carbon"),
+    ("Gemini 4 Argon", "Google", r"gemini-4-argon"),
+    ("Gemini 3.8 Flash", "Google", r"gemini-3[-.]8-flash"),
     ("Gemini", "Google", r"gemini"),
     ("Cursor Auto", "Cursor", r"^auto$"),
     ("Composer", "Cursor", r"^composer"),
@@ -267,6 +281,127 @@ def copilot(specs, store, prices):
     return {"copilot": out} if out else {}
 
 
+def pb_fields(b, path="", depth=0, out=None):
+    """The (path, value) pairs of a protobuf message read without its schema: integers and
+    strings, nested messages walked in place. False when b is not a message."""
+    out = [] if out is None else out
+    i, n = 0, len(b)
+
+    def varint(i):
+        r = s = 0
+        while True:
+            x = b[i]
+            i += 1
+            r |= (x & 0x7F) << s
+            s += 7
+            if x < 0x80:
+                return r, i
+
+    try:
+        while i < n:
+            key, i = varint(i)
+            f, wt = key >> 3, key & 7
+            if f == 0:
+                return False
+            p = f"{path}.{f}"
+            if wt == 0:
+                v, i = varint(i)
+                out.append((p, v))
+            elif wt == 1:
+                i += 8
+            elif wt == 5:
+                i += 4
+            elif wt == 2:
+                size, i = varint(i)
+                sub = b[i:i + size]
+                i += size
+                if i > n:
+                    return False
+                inner = []
+                if depth < 8 and size and pb_fields(sub, p, depth + 1, inner):
+                    out.extend(inner)
+                else:
+                    try:
+                        out.append((p, sub.decode("utf-8")))
+                    except UnicodeDecodeError:
+                        pass
+            else:
+                return False
+    except IndexError:
+        return False
+    return out if i == n else False
+
+
+def antigravity_calls(root):
+    """{(conversation, idx): (day, model, [fresh, output, cacheRead, cacheWrite])} from every *.db under root."""
+    from datetime import datetime, timezone
+    out = {}
+    root = os.path.expanduser(root)
+    for base, _, names in os.walk(root):
+        for name in sorted(names):
+            if not name.endswith(".db"):
+                continue
+            db = sqlite3.connect(f"file:{os.path.join(base, name)}?mode=ro", uri=True)
+            stamp = {}
+            for idx, blob in db.execute("SELECT idx, metadata FROM steps"):
+                for p, v in (pb_fields(blob) or []) if blob else []:
+                    if p == ".1.1" and isinstance(v, int):
+                        stamp[idx] = v
+                        break
+            for idx, blob in db.execute("SELECT idx, data FROM gen_metadata"):
+                use, model, pairs = {}, "", []
+                for p, v in pb_fields(blob) or []:
+                    if p.startswith(".1.4.") and p.count(".") == 3 and isinstance(v, int):
+                        use[int(p.rsplit(".", 1)[1])] = v
+                    elif p == ".1.19" and isinstance(v, str):
+                        model = v
+                    elif p in (".1.20.1", ".1.20.2"):
+                        pairs.append(v)
+                kv = dict(zip(pairs[0::2], pairs[1::2]))
+                last = str(kv.get("last_step_index", ""))
+                at = stamp.get(int(last)) if last.isdigit() else None
+                at = at or (max(stamp.values()) if stamp else 0)
+                tokens = [use.get(2, 0), use.get(3, use.get(9, 0) + use.get(10, 0)), use.get(5, 0), use.get(4, 0)]
+                if not any(tokens):
+                    continue
+                key = (name[:-3], idx)
+                call = (datetime.fromtimestamp(at, timezone.utc).strftime("%Y-%m-%d"), model, tokens)
+                if key not in out or sum(tokens) > sum(out[key][2]):
+                    out[key] = call
+            db.close()
+    return out
+
+
+def price_of(model, prices):
+    """A model's [input, output, cacheRead, cacheWrite] list prices: its id, its id with dashes for dots,
+    then the longest price-table id it starts with."""
+    for m in (model, re.sub(r"[.]", "-", model)):
+        if prices.get(m):
+            return prices[m]
+    best = max((k for k in prices if any(prices[k]) and (model.startswith(k) or re.sub(r"[.]", "-", model).startswith(k))), key=len, default=None)
+    return prices[best] if best else None
+
+
+def antigravity(dirs, prices):
+    """{"antigravity": {day: [input, output, cacheRead, cacheWrite, usd, {family: tokens}]}} from Antigravity's conversation databases."""
+    calls = {}
+    for d in dirs:
+        for key, call in antigravity_calls(d).items():
+            if key not in calls or sum(call[2]) > sum(calls[key][2]):
+                calls[key] = call
+    out = {}
+    for day, model, tokens in calls.values():
+        cell = out.setdefault(day, [0, 0, 0, 0, 0.0, {}])
+        for k in range(4):
+            cell[k] += tokens[k]
+        p = price_of(model, prices)
+        if p:
+            cell[4] += sum(t * q for t, q in zip(tokens, p)) / 1e6
+        fam = family(model)
+        cell[5][fam] = cell[5].get(fam, 0) + sum(tokens)
+    return {"antigravity": out} if out else {}
+
+
 def run_remote(spec, sync):
     """Run this script on the machine in an ssh:// SOURCE and return its tally."""
     rest = spec[len("ssh://"):]
@@ -288,9 +423,9 @@ def main(argv):
         print(json.dumps(copilot_sessions(argv[1])))
         return 0
     sync = "--sync" in argv
-    flags = ("--cursor", "--copilot", "--copilot-store")
+    flags = ("--cursor", "--copilot", "--copilot-store", "--antigravity")
     after = lambda flag: [a for i, a in enumerate(argv) if i > 0 and argv[i - 1] == flag]
-    cursor, copilots, stores = after("--cursor"), after("--copilot"), after("--copilot-store")
+    cursor, copilots, stores, agy = after("--cursor"), after("--copilot"), after("--copilot-store"), after("--antigravity")
     sources = [a for i, a in enumerate(argv) if a not in ("--sync",) + flags and not (i > 0 and argv[i - 1] in flags)]
     if not sources:
         print(__doc__.strip().split("\n\n")[1], file=sys.stderr)
@@ -318,7 +453,7 @@ def main(argv):
     model_days = {}  # day -> {family: tokens}, from the same table as the day's agents
     parts = dict.fromkeys(PARTS, 0)
     parts_by_app = {}  # app -> the four kinds, for the flow from agents to kinds
-    for by_app in [merge(t, prices) for t in tallies] + [cursor_csv(cursor), copilot(copilots, stores[0] if stores else None, prices)]:
+    for by_app in [merge(t, prices) for t in tallies] + [cursor_csv(cursor), copilot(copilots, stores[0] if stores else None, prices), antigravity(agy, prices)]:
         for app, by_day in by_app.items():
             for day, cell in by_day.items():
                 mine = days.setdefault(day, {}).setdefault(app, [0, 0.0])

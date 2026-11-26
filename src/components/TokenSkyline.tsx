@@ -39,10 +39,10 @@ type Tokens = {
 // JSON imports type its rows as loose arrays; scripts/token-data.py writes them as this shape.
 const T = tokens as unknown as Tokens;
 
-const NAMES: Record<string, string> = { claude: "Claude", codex: "Codex", pi: "Pi", cursor: "Cursor", copilot: "GitHub Copilot", gemini: "Gemini", opencode: "OpenCode" };
+const NAMES: Record<string, string> = { claude: "Claude", codex: "Codex", pi: "Pi", cursor: "Cursor", copilot: "GitHub Copilot", antigravity: "Google Antigravity", gemini: "Gemini", opencode: "OpenCode" };
 const named = (app: string) => NAMES[app] ?? app;
 /** The agent's colour class; an agent with no colour of its own is drawn in ink. */
-const hue = (app: string) => (["claude", "codex", "pi", "cursor", "copilot"].includes(app) ? `agent-${app}` : "agent-other");
+const hue = (app: string) => (["claude", "codex", "pi", "cursor", "copilot", "antigravity"].includes(app) ? `agent-${app}` : "agent-other");
 const MACHINES = ["no machines", "one machine", "my two machines", "my three machines"][T.machines] ?? `${T.machines} machines`;
 
 /** 47,944,236,992 → "47.9B". */
