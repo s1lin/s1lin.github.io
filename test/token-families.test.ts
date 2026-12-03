@@ -38,3 +38,29 @@ test("tokens.json carries Antigravity as an agent and its Gemini families as mod
   for (const m of ["Gemini 4 Neon", "Gemini 4 Carbon", "Gemini 4 Argon", "Gemini 3.8 Flash"]) assert.ok(t.models.includes(m), m);
   assert.ok(t.models.every((m: string, i: number) => t.makers[i] !== undefined && m.length > 0));
 });
+
+/*
+ * cc-switch stores total_cost_usd as TEXT: '0' in proxy_request_logs, '0.0' in usage_daily_rollups, NULL possible.
+ * A row at zero in any form is priced from its model's price row; an already-priced row is left alone.
+ */
+test("rows costed at zero in any form are priced from the model's price row, priced rows are not", () => {
+  const py = `
+import importlib.util as u, json, sqlite3, os, tempfile
+s = u.spec_from_file_location('t', 'scripts/token-data.py'); m = u.module_from_spec(s); s.loader.exec_module(m)
+path = os.path.join(tempfile.mkdtemp(), 'cc.db')
+db = sqlite3.connect(path)
+cols = 'app_type TEXT, date TEXT, created_at INT, model TEXT, pricing_model TEXT, request_model TEXT, input_tokens INT, output_tokens INT, cache_read_tokens INT, cache_creation_tokens INT, input_token_semantics INT, total_cost_usd TEXT'
+db.execute('CREATE TABLE proxy_request_logs (' + cols + ')')
+db.execute('CREATE TABLE usage_daily_rollups (' + cols + ')')
+db.execute('CREATE TABLE model_pricing (model_id TEXT, input_cost_per_million TEXT, output_cost_per_million TEXT, cache_read_cost_per_million TEXT, cache_creation_cost_per_million TEXT)')
+db.execute("INSERT INTO model_pricing VALUES ('m', '1', '2', '0', '0')")
+for i, cost in enumerate(['0', '0.0', None, '3.5']):
+    db.execute("INSERT INTO usage_daily_rollups VALUES ('claude', ?, 0, 'm', '', '', 1000000, 1000000, 0, 0, 0, ?)", ('2026-09-0%d' % (i + 1), cost))
+db.commit(); db.close()
+c = m.tally(path)
+days = m.per_day(c['rollups'], c['prices'])['claude']
+print(json.dumps([round(days['2026-09-0%d' % k][4], 6) for k in range(1, 5)]))
+`;
+  const out = execFileSync("python3", ["-I", "-c", py], { encoding: "utf8" });
+  assert.deepEqual(JSON.parse(out), [3, 3, 3, 3.5]);
+});

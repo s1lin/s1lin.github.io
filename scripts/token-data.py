@@ -121,12 +121,15 @@ def family(model):
 MODEL = "COALESCE(NULLIF(pricing_model, ''), NULLIF(model, ''), NULLIF(request_model, ''), '')"
 # Per (app, day, model): fresh input, output, cache reads, cache writes, recorded USD, and the
 # same five over the rows cc-switch left unpriced (recorded at $0 with tokens in them).
+# total_cost_usd is a TEXT column: logs store '0', daily rollups '0.0', and a row can hold NULL, so "unpriced" is
+# a numeric test, never `= 0` (which only matches the integer-looking text and left $4,088 of rollups unpriced).
+UNPRICED = "COALESCE(CAST(total_cost_usd AS REAL), 0) = 0"
 SUMS = f"""SUM({FRESH}), SUM(output_tokens), SUM(cache_read_tokens), SUM(cache_creation_tokens),
   SUM(total_cost_usd),
-  SUM(CASE WHEN total_cost_usd = 0 THEN {FRESH} ELSE 0 END),
-  SUM(CASE WHEN total_cost_usd = 0 THEN output_tokens ELSE 0 END),
-  SUM(CASE WHEN total_cost_usd = 0 THEN cache_read_tokens ELSE 0 END),
-  SUM(CASE WHEN total_cost_usd = 0 THEN cache_creation_tokens ELSE 0 END)"""
+  SUM(CASE WHEN {UNPRICED} THEN {FRESH} ELSE 0 END),
+  SUM(CASE WHEN {UNPRICED} THEN output_tokens ELSE 0 END),
+  SUM(CASE WHEN {UNPRICED} THEN cache_read_tokens ELSE 0 END),
+  SUM(CASE WHEN {UNPRICED} THEN cache_creation_tokens ELSE 0 END)"""
 
 
 def tally(path):
