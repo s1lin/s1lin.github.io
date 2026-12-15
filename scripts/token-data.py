@@ -90,7 +90,12 @@ PARTS = ("input", "output", "cacheRead", "cacheWrite")
 # with a dot or a dash, and a Fable no row names yet counts as Claude, not Other.
 FAMILIES = (
     ("GPT-5", "OpenAI", r"^gpt-5|codex"),
-    ("GPT-6", "OpenAI", r"^gpt-6"),
+    ("GPT-6.3 Astra", "OpenAI", r"^gpt-6[-.]3-astra"),
+    ("GPT-6.2 Astra", "OpenAI", r"^gpt-6[-.]2-astra"),
+    ("GPT-6.2 Sol", "OpenAI", r"^gpt-6[-.]2-sol"),
+    ("GPT-6.1 Sol", "OpenAI", r"^gpt-6[-.]1-sol"),
+    ("GPT-6 Astra", "OpenAI", r"^gpt-6-astra"),
+    ("GPT-6, other", "OpenAI", r"^gpt-6"),
     ("Claude Opus 5.5", "Anthropic", r"claude-opus-5[-.]5"),
     ("Claude Opus 5", "Anthropic", r"claude-opus-5(?![-.]5)"),
     ("Claude Sonnet 5", "Anthropic", r"claude-sonnet-5(?![-.]\d)"),
