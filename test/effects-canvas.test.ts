@@ -91,7 +91,8 @@ test("the WebGL effects draw on a live context: a title scrolled past and back, 
   writeFileSync(page, `<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body><main><div id="app"></div></main><pre id="out"></pre><script>${js.replaceAll("</script", "<\\/script")}</script></body></html>`);
   let dom: string;
   try {
-    dom = execFileSync(bin, ["--headless=new", "--no-sandbox", "--hide-scrollbars", "--window-size=1280,800", "--virtual-time-budget=10000", "--dump-dom", pathToFileURL(page).href], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60_000, maxBuffer: 256 * 1024 * 1024 });
+    // A runner has no GPU, and from Chrome 159 WebGL falls back to SwiftShader only when asked.
+    dom = execFileSync(bin, ["--headless=new", "--no-sandbox", "--enable-unsafe-swiftshader", "--hide-scrollbars", "--window-size=1280,800", "--virtual-time-budget=10000", "--dump-dom", pathToFileURL(page).href], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], timeout: 60_000, maxBuffer: 256 * 1024 * 1024 });
   } catch (e) {
     return t.skip(`Chrome would not run (${bin}): ${String(e).slice(0, 200)}`);
   }
