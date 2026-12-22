@@ -169,11 +169,15 @@ const MAKER_HUE: Record<string, string> = {
 };
 const MAKER_NAME: Record<string, string> = { Zhipu: "Zhipu AI" };
 /**
- * A line of models with a step of its company's hue to itself (the owner, 2026-11-23):
- * Claude Fable, a step away from the paper where Claude's other models step toward
- * it, so it stands apart from Opus beside it in both themes (site.css --co-2b).
+ * A line or model with a hue of its own inside its company's: Claude Fable (the owner,
+ * 2026-11-23), a step away from the paper where Claude's other models step toward
+ * it (site.css --co-2b), and Claude Opus 5.6 (the owner, 2026-12-22), raspberry
+ * (--co-2c), so each stands apart from Opus 5.5 beside it in both themes.
  */
-const LINE_HUE: [RegExp, string][] = [[/^Claude Fable/, "var(--co-2b)"]];
+const LINE_HUE: [RegExp, string][] = [
+  [/^Claude Fable/, "var(--co-2b)"],
+  [/^Claude Opus 5\.6/, "var(--co-2c)"],
+];
 const hueOf = (k: number) => LINE_HUE.find(([rx]) => rx.test(T.models[k]))?.[1] ?? MAKER_HUE[T.makers[k]];
 /**
  * Each model's colour: its company's hue (or its line's), in its own shade, the first
