@@ -150,8 +150,8 @@ export function Colophon() {
             <dt>Photographs</dt>
             <dd>
               Cities: Skylines screenshots by the author; under three of them, the same frames re-rendered as
-              photographs by an image model (Qwen-Image), not real places. Website screenshots of workgo.ai,
-              inclusifai.com and awakeai.ca, October 2026; of tokensbeat.com, its console and Aha, November 2026.
+              photographs by an image model (Qwen-Image), not real places. Website screenshots of workgo.ai
+              and awakeai.ca, October 2026; of tokensbeat.com, its console and Aha, November 2026.
             </dd>
             <dt>Printed on</dt>
             <dd>GitHub Pages. No ads, no cookies; visits are counted by Cloudflare Web Analytics, which keeps no personal data.</dd>

@@ -1,8 +1,8 @@
 /** TokensBeat figure: the plan, drawn as a building section. Apps upstairs as projects, the foundation, the models beneath. */
 
-const BAYS = [76, 232, 388, 544];
-const BAY_W = 144;
-const RIGHT = BAYS[3] + BAY_W;
+const BAYS = [76, 284, 492];
+const BAY_W = 196;
+const RIGHT = BAYS[2] + BAY_W;
 const ROWS = { app: 48, agent: 104, backend: 160, keys: 216 };
 const ROW_H = 44;
 const TOP = ROWS.app;
@@ -63,7 +63,7 @@ function Level({ y, at, children }: { y: number; at: string; children: string })
 }
 
 function Section() {
-  const [people, wg, ifa, next] = BAYS;
+  const [people, wg, next] = BAYS;
   const pileStep = (RIGHT - people) / MODELS.length;
   return (
     <svg viewBox="0 0 700 462" role="img" aria-labelledby="tb-t tb-d">
@@ -71,15 +71,14 @@ function Section() {
       <desc id="tb-d">
         What I want TokensBeat to be. The foundation is one gateway to every model, one agent runtime, one store of files
         and one balance; under it, piles reach down to Claude, OpenAI, Gemini, Grok, Kimi, DeepSeek, GLM, Qwen and GPUs
-        I run myself. On it stand bays: Aha, an agent app for people, on the web, Windows and Android; WorkGo and
-        InclusifAI, each a project with its assistant as a persona on the runtime (Obi, Aria), a backend looked after
-        for it and model keys on a budget it sets; and room for the next app.
+        I run myself. On it stand bays: Aha, an agent app for people, on the web, Windows and Android; WorkGo, a
+        project with its assistant as a persona on the runtime (Obi), a backend looked after for it and model keys on
+        a budget it sets; and room for the next app.
       </desc>
 
       {[
         ["FOR PEOPLE", people],
         ["PROJECT", wg],
-        ["PROJECT", ifa],
         ["NEXT", next],
       ].map(([head, x]) => (
         <text key={x} className="pl-head" x={Number(x) + BAY_W / 2} y="34">
@@ -110,7 +109,6 @@ function Section() {
       <Room x={people} y={TOP} h={BOTTOM - TOP} name="Aha" note={["an agent app for people", "web · Windows · Android"]} />
 
       <Project x={wg} app="WorkGo" what="career OS" agent="Obi" />
-      <Project x={ifa} app="InclusifAI" what="funding for founders" agent="Aria" />
 
       <path className="pl-link pl-link--vacant" d={`M${next + BAY_W / 2} ${BOTTOM} V${SLAB.y}`} />
       <Room x={next} y={TOP} h={BOTTOM - TOP} name="Next app" note="moves in the same way" open />

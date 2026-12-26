@@ -12,7 +12,7 @@ import { Kicker } from "@/ui/kicker";
  * it. Lines on
  * the same stack at the same time stop at one station. Pioneer runs on into
  * McGill, where AwakeAI sets out carrying its Java; AwakeAI closes into a
- * junction WorkGo, InclusifAI and HiRain open out of, carrying what it taught.
+ * junction WorkGo and HiRain open out of, carrying what it taught.
  * YoueData runs on past McGill into AwakeAI at a Java interchange, Java being
  * what the two built on. Around it all runs the City builder loop, since the
  * first road in 2003. Dashes are unfinished: TokensBeat before it
@@ -69,7 +69,7 @@ const RULER = 330;
 /** The City builder loop, around everything: its sides, and the radius of its corners. */
 const LOOP = { left: -60, right: 1515, top: 44, bottom: 300, r: 28 };
 
-type Key = "t" | "w" | "i" | "h" | "a" | "p" | "y" | "e";
+type Key = "t" | "w" | "h" | "a" | "p" | "y" | "e";
 type LineKey = Key | "c";
 type Anchor = "start" | "middle" | "end";
 type Label = { x: number; y: number; anchor?: Anchor };
@@ -135,7 +135,7 @@ const LINES: Line[] = [
   {
     key: "h", code: "H", name: "HiRain", since: "2026–",
     // out of the junction, along to its own start in 2026
-    live: `M870 172 V240 Q870 260 890 260 H${NOW}`, planned: `M${NOW} 260 H${EDGE}`,
+    live: `M870 166 V240 Q870 260 890 260 H${NOW}`, planned: `M${NOW} 260 H${EDGE}`,
   },
   {
     key: "t", code: "T", name: "TokensBeat", since: "2026–, opened Oct",
@@ -143,19 +143,15 @@ const LINES: Line[] = [
     planned: `M1000 76 H1021 L1087 142 H1320 M${NOW} 142 H${EDGE}`, live: `M1320 142 H${NOW}`,
   },
   {
-    key: "i", code: "I", name: "InclusifAI", since: "2025.10–",
-    live: `M870 166 L898 194 H950 L978 166 H1190 L1202 154 H${NOW}`, planned: `M${NOW} 154 H${EDGE}`,
-  },
-  {
     key: "w", code: "W", name: "WorkGo", since: "2025.10–",
-    live: `M870 154 L898 126 H950 L978 154 H1180 L1234 100 H${NOW}`, planned: `M${NOW} 100 H1364 L1394 130 H${EDGE}`,
+    live: `M870 154 H1180 L1234 100 H${NOW}`, planned: `M${NOW} 100 H1364 L1394 130 H${EDGE}`,
   },
 ];
 
 /** The key to the lines, in the order they opened: the loop first, then each line. */
 const KEY: { key: LineKey; code: string; name: string; since: string }[] = [
   { key: "c", code: "C", name: "City builder", since: "2003–" },
-  ...(["p", "y", "a", "e", "w", "i", "t", "h"] as Key[]).map((k) => LINES.find((l) => l.key === k)!),
+  ...(["p", "y", "a", "e", "w", "t", "h"] as Key[]).map((k) => LINES.find((l) => l.key === k)!),
 ];
 const CODE = Object.fromEntries(KEY.map((l) => [l.key, l.code])) as Record<LineKey, string>;
 
@@ -168,8 +164,7 @@ const MARKERS: { line: LineKey; x: number; y: number }[] = [
   { line: "p", x: 175, y: 160 },
   { line: "y", x: 287, y: 144 },
   { line: "a", x: 580, y: 160 },
-  { line: "w", x: 924, y: 126 },
-  { line: "i", x: 924, y: 194 },
+  { line: "w", x: 924, y: 154 },
   { line: "t", x: 1054, y: 109 },
   { line: "h", x: 1000, y: 260 },
   { line: "e", x: 600, y: 214 },
@@ -183,20 +178,18 @@ const STATIONS: Station[] = [
   },
   // YoueData closes into AwakeAI here, just after McGill: the Java they both built on
   { x: 520, top: 144, bottom: 160, lines: ["y", "a"], label: "Java", at: { x: 520, y: 128 } },
-  // AwakeAI closes here; WorkGo, InclusifAI and HiRain open out of it with what it taught
+  // AwakeAI closes here; WorkGo and HiRain open out of it with what it taught
   {
-    x: 870, top: 154, bottom: 166, lines: ["a", "w", "i", "h"], label: "architecture · cloud ops",
+    x: 870, top: 154, bottom: 166, lines: ["a", "w", "h"], label: "architecture · cloud ops",
     sub: "React · TypeScript · Python", at: { x: 856, y: 110, anchor: "end" },
   },
   // EchoSonic closes here, on HiRain's way down; HiRain takes its embedded work to the roadside
   { x: 870, top: 214, bottom: 214, lines: ["e", "h"], label: "embedded · STM32", at: { x: 884, y: 219, anchor: "start" } },
-  { x: 1020, top: 154, bottom: 166, lines: ["w", "i"], label: "Supabase · Clerk", at: { x: 1020, y: 190 } },
   { x: 1110, top: 142, bottom: 154, lines: ["t", "w"], label: "Go · Gin", at: { x: 1110, y: 124 } },
-  { x: 1160, top: 142, bottom: 166, lines: ["t", "w", "i"], label: "PostgreSQL · Stripe", at: { x: 1160, y: 190 } },
-  { x: 1300, top: 142, bottom: 154, lines: ["t", "i"], label: "Azure", at: { x: 1300, y: 124 } },
+  { x: 1160, top: 142, bottom: 154, lines: ["t", "w"], label: "PostgreSQL · Stripe", at: { x: 1160, y: 178 } },
   {
-    x: 1420, top: 130, bottom: 154, lines: ["t", "w", "i"], label: "Pi: Obi, Aria move in",
-    at: { x: EDGE, y: 178, anchor: "end" }, planned: true,
+    x: 1420, top: 130, bottom: 142, lines: ["t", "w"], label: "Pi: Obi moves in",
+    at: { x: EDGE, y: 166, anchor: "end" }, planned: true,
   },
 ];
 
@@ -208,8 +201,9 @@ const STOPS: Stop[] = [
   { line: "a", x: 735, y: 160, label: "architect", at: { x: 735, y: 184 } },
   { line: "a", x: 765, y: 160, label: "patent", at: { x: 765, y: 144 } },
   { line: "a", x: 800, y: 160, label: "COO", at: { x: 800, y: 184 } },
+  { line: "w", x: 1020, y: 154, label: "Supabase · Clerk", at: { x: 1020, y: 178 } },
   { line: "w", x: 1260, y: 100, label: "2.0", at: { x: 1260, y: 84 } },
-  { line: "i", x: 1250, y: 154, label: "Partner Hub", at: { x: 1250, y: 178 } },
+  { line: "t", x: 1300, y: 142, label: "Azure", at: { x: 1300, y: 124 } },
   { line: "h", x: 1110, y: 260, label: "5 points", at: { x: 1110, y: 284 } },
   { line: "h", x: 1300, y: 260, label: "bird's-eye", at: { x: 1300, y: 284 } },
   { line: "h", x: 1430, y: 260, label: "ARC-AGI-3: 8.8 of 10", at: { x: 1430, y: 284 }, planned: true },
@@ -261,31 +255,23 @@ const TIMETABLE: Record<LineKey, Row[]> = {
     },
     { year: "2025", month: "01", name: "COO" },
     {
-      year: "2025", month: "07", name: "architecture · cloud ops · React · TypeScript · Python", via: ["w", "i", "h"],
+      year: "2025", month: "07", name: "architecture · cloud ops · React · TypeScript · Python", via: ["w", "h"],
       note: "the line closes into the junction",
     },
   ],
   w: [
-    { year: "2025", month: "10", name: "the junction", via: ["a", "i", "h"], note: "sets out" },
-    { year: "2025", name: "Supabase · Clerk", via: ["i"] },
+    { year: "2025", month: "10", name: "the junction", via: ["a", "h"], note: "sets out" },
+    { year: "2025", name: "Supabase · Clerk" },
     { year: "2026", name: "Go · Gin", via: ["t"] },
-    { year: "2026", name: "PostgreSQL · Stripe", via: ["t", "i"] },
+    { year: "2026", name: "PostgreSQL · Stripe", via: ["t"] },
     { year: "2026", month: "08", name: "2.0", note: "begun again from an empty repository" },
-    { year: "2027", name: "Pi: Obi moves in", via: ["t", "i"], planned: true },
-  ],
-  i: [
-    { year: "2025", month: "10", name: "the junction", via: ["a", "w", "h"], note: "sets out" },
-    { year: "2025", name: "Supabase · Clerk", via: ["w"] },
-    { year: "2026", name: "PostgreSQL · Stripe", via: ["t", "w"] },
-    { year: "2026", name: "Partner Hub" },
-    { year: "2026", month: "10", name: "Azure", via: ["t"] },
-    { year: "2027", name: "Pi: Aria moves in", via: ["t", "w"], planned: true },
+    { year: "2027", name: "Pi: Obi moves in", via: ["t"], planned: true },
   ],
   t: [
     { year: "2026", name: "Go · Gin", via: ["w"], note: "under construction" },
-    { year: "2026", name: "PostgreSQL · Stripe", via: ["w", "i"] },
-    { year: "2026", month: "10", name: "Azure", via: ["i"], note: "opens" },
-    { year: "2027", name: "Pi: Obi and Aria move in", via: ["w", "i"], planned: true },
+    { year: "2026", name: "PostgreSQL · Stripe", via: ["w"] },
+    { year: "2026", month: "10", name: "Azure", note: "opens" },
+    { year: "2027", name: "Pi: Obi moves in", via: ["w"], planned: true },
     { year: "2027", name: "managed backend", note: "built in the lab, not yet open", planned: true },
   ],
   e: [
@@ -343,12 +329,12 @@ function RouteMap({ on }: { on: LineKey | null }) {
         runs on into McGill, graduate school, M.Sc. 2019 to 2022, where AwakeAI sets out with its Java in December
         2020, through the Dobson Cup, architect, a patent application in September 2024 (image processing for
         care-work recorders) and COO. AwakeAI closes in July 2025 into a junction of architecture,
-        cloud ops, React, TypeScript and Python, out of which WorkGo and InclusifAI open in October 2025, and HiRain,
+        cloud ops, React, TypeScript and Python, out of which WorkGo opens in October 2025, and HiRain,
         carrying edge vision, in 2026. EchoSonic, 2022 to 2023, sets out from McGill beside AwakeAI, sound recognition
-        on STM32, and closes into HiRain on its way down, carrying embedded work. WorkGo and InclusifAI share Supabase and Clerk. TokensBeat, under construction
-        from 2026, joins them: Go and Gin with WorkGo, PostgreSQL and Stripe with both, then Azure with InclusifAI after
+        on STM32, and closes into HiRain on its way down, carrying embedded work. WorkGo runs on Supabase and Clerk. TokensBeat, under construction
+        from 2026, joins it: Go and Gin, then PostgreSQL and Stripe, both with WorkGo, then Azure after
         WorkGo leaves for its 2.0 stop in August 2026. TokensBeat opened in October 2026. Past now, all of it is
-        planned: Obi and Aria move onto Pi, the managed backend opens, and HiRain's ARC-AGI-3 harness, at 8.8 points,
+        planned: Obi moves onto Pi, the managed backend opens, and HiRain's ARC-AGI-3 harness, at 8.8 points,
         aims for 10. Each line's timetable is in the key below the map.
       </desc>
 
@@ -601,15 +587,15 @@ export function FeatureOpener() {
   return (
     <section className="spread feature-open" id="feature" data-run="特集 · Architecture">
       <div className="wrap">
-        <Kicker ja="特集">Feature · pp. 06–27</Kicker>
+        <Kicker ja="特集">Feature · pp. 06–23</Kicker>
         <GlitchTitle className="display">
-          Nine lines, <em>one proof.</em>
+          Eight lines, <em>one proof.</em>
         </GlitchTitle>
         <p className="dek">
           I work on several lines at once, the way a city runs several metro lines, and each line is one lemma of the
-          theorem on page 04. The newest, TokensBeat, is the foundation: WorkGo and InclusifAI are moving onto it as
-          tenants, each keeping its own backend, its own assistant and its own users. Here is the network as of October
-          2026.
+          theorem on page 04. The newest, TokensBeat, is the foundation: WorkGo is moving onto it as
+          its first tenant, keeping its own backend, its own assistant and its own users. Here is the network as of
+          October 2026.
         </p>
 
         <figure className="routemap">
@@ -650,7 +636,7 @@ export function FeatureOpener() {
             from it; the universities, <span lang="ja">大学</span> and <span lang="ja">大学院</span>, stand up through
             its top. Where lines run on the same stack at the
             same time, they share a station. Pioneer runs on into McGill, where AwakeAI sets out with its Java; AwakeAI
-            closes into the junction WorkGo, InclusifAI and HiRain open out of, carrying what it taught. On the way, in September 2024, AwakeAI filed a patent application for image processing for care-work
+            closes into the junction WorkGo and HiRain open out of, carrying what it taught. On the way, in September 2024, AwakeAI filed a patent application for image processing for care-work
             recorders that removes private details on the device. EchoSonic sets
             out from McGill in 2022, sound recognition on STM32, and closes into HiRain, whose 2.5D detection runs on edge
             chips. Around it all

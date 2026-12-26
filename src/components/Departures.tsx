@@ -21,7 +21,6 @@ const BOARD = {
     ["20:20", "MONTREAL", "AAI", "FOUNDED"],
     ["20:23", "MONTREAL", "ECO", "EMBEDDED"],
     ["20:25", "REMOTE", "WGO", "BUILDING"],
-    ["20:25", "TORONTO", "IFA", "BUILDING"],
     ["20:26", "ROADSIDE", "HRN", "BUILDING"],
     ["20:26", "ORBIT", "TKB", "ARCHITECT"],
   ] as [string, string, string, string][],
@@ -77,9 +76,8 @@ const LEDGER: [string, string, string][] = [
   ["2020–2025", "AwakeAI", ", Montreal. Co-founder; system architect from 2023; COO from January 2025 until I resigned in July."],
   ["2022–2023", "EchoSonic", ". Embedded AI engineer, running models on STM32 microcontrollers."],
   ["2025 —", "WorkGo", ". The career OS, version 2.0 from August 2026."],
-  ["2025 —", "InclusifAI", ". Founder app, Partner Hub and public site."],
   ["2026 —", "HiRain Technologies", ". Roadside perception, and research on recursive self-improvement."],
-  ["2026 —", "TokensBeat", ". Architect and operator of the platform; opened in October, with WorkGo and InclusifAI as its first tenants."],
+  ["2026 —", "TokensBeat", ". Architect and operator of the platform; opened in October, with WorkGo as its first tenant."],
 ];
 
 export function Departures() {
@@ -87,7 +85,7 @@ export function Departures() {
     <section className="spread" id="departures" data-run="年表 · Departures">
       <div className="wrap grid">
         <div className="board">
-          <Kicker ja="年表">Departures · pp. 44–47</Kicker>
+          <Kicker ja="年表">Departures · pp. 40–43</Kicker>
           <GlitchTitle className="display" style={{ marginBottom: 32 }}>
             Every stop <em>so far.</em>
           </GlitchTitle>
@@ -118,7 +116,7 @@ export function Departures() {
           </ol>
         </div>
       </div>
-      <Folio page="44" />
+      <Folio page="40" />
     </section>
   );
 }

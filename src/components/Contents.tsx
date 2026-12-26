@@ -11,9 +11,8 @@ import { SectionLabel } from "@/ui/section-label";
 const FEATURES: { href: string; letter: string; name: string; page: string }[] = [
   { href: "#tokensbeat", letter: "T", name: "TokensBeat", page: "08" },
   { href: "#workgo", letter: "W", name: "WorkGo", page: "12" },
-  { href: "#inclusifai", letter: "I", name: "InclusifAI", page: "16" },
-  { href: "#hirain", letter: "H", name: "HiRain", page: "20" },
-  { href: "#awakeai", letter: "A", name: "AwakeAI", page: "24" },
+  { href: "#hirain", letter: "H", name: "HiRain", page: "16" },
+  { href: "#awakeai", letter: "A", name: "AwakeAI", page: "20" },
 ];
 
 function Entry({ href, title, ja, page }: { href: string; title: string; ja: string; page: string }) {
@@ -44,8 +43,8 @@ const PHRASES = {
 
 /** The builds in the workshop that have a place of their own: the page they sit on, or the page they are. */
 const WORKSHOP = [
-  { href: "#brick-locator", letter: "B", name: "Brick Locator", page: "36" },
-  { href: "#metro2line", letter: "M", name: "Metro2Line", page: "37" },
+  { href: "#brick-locator", letter: "B", name: "Brick Locator", page: "32" },
+  { href: "#metro2line", letter: "M", name: "Metro2Line", page: "33" },
   { href: "/life/", letter: "L", name: "Life, a grid puzzle", page: "→" },
   { href: "/ui/", letter: "U", name: "UI, the parts of the issue", page: "→" },
 ];
@@ -60,7 +59,7 @@ export function Contents() {
           </SectionLabel>
           <ol>
             <Entry href="#foreword" title="Foreword" ja="巻頭言" page="04" />
-            <Entry href="#feature" title="Nine lines, one proof" ja="特集" page="06" />
+            <Entry href="#feature" title="Eight lines, one proof" ja="特集" page="06" />
             <li className="toc__sub">
               <ol>
                 {FEATURES.map((f) => (
@@ -77,8 +76,8 @@ export function Contents() {
                 ))}
               </ol>
             </li>
-            <Entry href="#cities" title="5,000 hours" ja="都市" page="28" />
-            <Entry href="#workshop" title="The workshop" ja="工房" page="36" />
+            <Entry href="#cities" title="5,000 hours" ja="都市" page="24" />
+            <Entry href="#workshop" title="The workshop" ja="工房" page="32" />
             <li className="toc__sub">
               <ol>
                 {WORKSHOP.map((w) => (
@@ -95,8 +94,8 @@ export function Contents() {
                 ))}
               </ol>
             </li>
-            <Entry href="#departures" title="Departures" ja="年表" page="44" />
-            <Entry href="#colophon" title="Colophon" ja="奥付" page="48" />
+            <Entry href="#departures" title="Departures" ja="年表" page="40" />
+            <Entry href="#colophon" title="Colophon" ja="奥付" page="44" />
             <Entry href="/blog/" title="Blog, between issues" ja="随筆" page="→" />
             <li className="toc__sub">
               <ol>
@@ -125,10 +124,9 @@ export function Contents() {
           <p className="proof">
             <i>Proof.</i> An architect decides where the weight goes before anything stands, and draws it so that other
             people can build on it. This issue proves it one line at a time, a lemma to each: a foundation other apps
-            move into (p.&nbsp;08); a product started again from an empty lot (p.&nbsp;12); walls between the people a
-            product serves (p.&nbsp;16); a representation chosen so that geometry does the work (p.&nbsp;20); data
-            whose route was settled before any was collected (p.&nbsp;24); and, since 2003, roads (p.&nbsp;28). The
-            buildings change. The job does not.
+            move into (p.&nbsp;08); a product started again from an empty lot (p.&nbsp;12); a representation chosen
+            so that geometry does the work (p.&nbsp;16); data whose route was settled before any was collected
+            (p.&nbsp;20); and, since 2003, roads (p.&nbsp;24). The buildings change. The job does not.
             <span className="qed" aria-label="end of proof">
               ∎
             </span>

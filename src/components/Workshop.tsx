@@ -89,7 +89,7 @@ export function Workshop() {
     <section className="spread" id="workshop" data-run="工房 · Workshop">
       <div className="wrap grid figs">
         <div className="workshop__intro">
-          <Kicker ja="工房">The workshop · pp. 36–43</Kicker>
+          <Kicker ja="工房">The workshop · pp. 32–39</Kicker>
           <GlitchTitle className="display">
             Side builds <em>&amp; old foundations.</em>
           </GlitchTitle>
@@ -109,7 +109,7 @@ export function Workshop() {
           ))}
         </div>
       </div>
-      <Folio page="36" />
+      <Folio page="32" />
     </section>
   );
 }

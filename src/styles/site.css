@@ -559,27 +559,26 @@ figcaption, .cap {
 .routemap svg { min-width: 760px; width: 100%; height: auto; color: var(--sumi); }
 @media (max-width: 1180px) { .routemap svg { min-width: 1100px; } }
 /* Metro colours, as the user assigned them (2026-10-29): AwakeAI orange, Pioneer red, Tokensbeat darker
-   green, WorkGo purple, YoueData light blue; InclusifAI aqua, HiRain blue, and the City builder loop a light
-   Yamanote green. Steps from the dataviz skill's palette and ramps; every pair of lines that touch passes its
-   checks in light. In dark, Tokensbeat beside InclusifAI sits just under the floor (13.5): Tokensbeat is
-   dashed through the corridor, and every line is labelled. EchoSonic (2026-10-30, the user's choice of brown):
+   green, WorkGo purple, YoueData light blue, HiRain blue, and the City builder loop a light Yamanote green.
+   Steps from the dataviz skill's palette and ramps; every pair of lines that touch passes its checks in light,
+   and every line is labelled. EchoSonic (2026-10-30, the user's choice of brown):
    a chestnut that clears AwakeAI and HiRain, the two lines it runs beside, in each mode. */
 .routemap {
-  --rm-p: #b3192f; --rm-y: #6da7ec; --rm-a: #eb6834; --rm-w: #6250d6; --rm-t: #0b6e2e; --rm-i: #1baf7a;
+  --rm-p: #b3192f; --rm-y: #6da7ec; --rm-a: #eb6834; --rm-w: #6250d6; --rm-t: #0b6e2e;
   --rm-h: #256abf; --rm-c: #7cc242; --rm-e: #824717;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .routemap {
-    --rm-p: #c2185b; --rm-y: #86b6ef; --rm-a: #d95926; --rm-w: #9085e9; --rm-t: #287800; --rm-i: #199e70;
+    --rm-p: #c2185b; --rm-y: #86b6ef; --rm-a: #d95926; --rm-w: #9085e9; --rm-t: #287800;
     --rm-h: #3987e5; --rm-c: #b8e070; --rm-e: #8a5619;
   }
 }
 :root[data-theme="dark"] .routemap {
-  --rm-p: #c2185b; --rm-y: #86b6ef; --rm-a: #d95926; --rm-w: #9085e9; --rm-t: #287800; --rm-i: #199e70;
+  --rm-p: #c2185b; --rm-y: #86b6ef; --rm-a: #d95926; --rm-w: #9085e9; --rm-t: #287800;
   --rm-h: #3987e5; --rm-c: #b8e070; --rm-e: #8a5619;
 }
 .routemap .rm-p { --c: var(--rm-p); } .routemap .rm-y { --c: var(--rm-y); } .routemap .rm-a { --c: var(--rm-a); }
-.routemap .rm-w { --c: var(--rm-w); } .routemap .rm-t { --c: var(--rm-t); } .routemap .rm-i { --c: var(--rm-i); }
+.routemap .rm-w { --c: var(--rm-w); } .routemap .rm-t { --c: var(--rm-t); }
 .routemap .rm-h { --c: var(--rm-h); } .routemap .rm-c { --c: var(--rm-c); } .routemap .rm-e { --c: var(--rm-e); }
 .routemap .rm-line path { fill: none; stroke: var(--c); stroke-width: 6; stroke-linecap: round; }
 .routemap .rm-line .rm-planned { stroke-dasharray: 9 7; stroke-linecap: butt; }
@@ -610,8 +609,8 @@ figcaption, .cap {
   display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%;
   background: var(--c); color: #fff; font: 700 11px/1 var(--f-sans); text-shadow: 0 0 2px rgb(0 0 0 / 0.45);
 }
-/* nine lines, three by three */
-.rm-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+/* eight lines, four by two */
+.rm-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
 .rm-keybtn {
   /* wraps, so a date too long for a narrow button goes under the name rather than over the next button */
   appearance: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; padding: 8px 10px 8px 16px; cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -629,10 +628,9 @@ figcaption, .cap {
   .rm-keybtn[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; outline-color: CanvasText; }
   .rm-keybtn[aria-pressed="true"] span:last-child { color: HighlightText; }
 }
-/* Under 360px the longest one-word names (TokensBeat, EchoSonic) are wider than a third of the key. */
-@media (max-width: 359px) { .rm-keybtn b { font-size: 0.84rem; } }
 @media (max-width: 760px) {
-  /* still three by three: the roundel, the name and the dates stack in each button, so none is cut */
+  /* two by four: the roundel, the name and the dates stack in each button, so none is cut */
+  .rm-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rm-keybtn { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 3px; padding: 7px 8px 7px 12px; background-size: 4px 100%; }
   .rm-keybtn b { white-space: normal; }
   .rm-keybtn span:last-child { margin-left: 0; white-space: normal; }

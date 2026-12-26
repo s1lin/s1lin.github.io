@@ -78,7 +78,7 @@ export function Cities() {
           </div>
           <div className="cities__head">
             <div>
-              <Kicker ja="都市">Photo essay · pp. 28–35</Kicker>
+              <Kicker ja="都市">Photo essay · pp. 24–31</Kicker>
               <GlitchTitle className="display">5,000 hours.</GlitchTitle>
             </div>
             <p className="tate" lang="ja">
@@ -124,7 +124,7 @@ export function Cities() {
           <Plate p={STREET} />
         </div>
       </div>
-      <Folio page="28" />
+      <Folio page="24" />
     </section>
   );
 }

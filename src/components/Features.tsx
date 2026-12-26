@@ -61,7 +61,7 @@ export function Features() {
             move in as projects.
           </>
         }
-        body="Today the models and Aha are live, paid from one balance that starts at $5, and every part on the front page says whether it is live, in beta, in early access or still to come. A key is Simple or Pro: a Simple key carries a plan, the best price or official routes only, and leaves the route to the gateway; a Pro key is pinned to one route. Postgres and auth, storage and realtime, and the agent runtime are in early access. An app moves in as a project, never as a copy of the platform: its backend, its model keys and its assistant, which is a persona on the one runtime behind Aha. The first two moving in are the next two lines in this issue: WorkGo, whose assistant is Obi, and InclusifAI, whose assistant is Aria."
+        body="Today the models and Aha are live, paid from one balance that starts at $5, and every part on the front page says whether it is live, in beta, in early access or still to come. A key is Simple or Pro: a Simple key carries a plan, the best price or official routes only, and leaves the route to the gateway; a Pro key is pinned to one route. Postgres and auth, storage and realtime, and the agent runtime are in early access. An app moves in as a project, never as a copy of the platform: its backend, its model keys and its assistant, which is a persona on the one runtime behind Aha. The first to move in is the next line in this issue: WorkGo, whose assistant is Obi."
         built={[
           b("The foundation.", "A gateway in Go in front of Claude, OpenAI, Gemini, Grok, Kimi, DeepSeek, GLM and Qwen, and models on GPUs I run myself. One balance, Simple and Pro keys, a price map anyone can read and, signed in, every model's price beside the official one and its status by the hour."),
           b(
@@ -129,7 +129,7 @@ export function Features() {
           ["What", "A career operating system: résumés, matching, and agents that do the legwork"],
         ]}
         lede="WorkGo started life as AI for remote jobs, and we have rebuilt it more than once since. The current version treats a career like a rail line: you choose the destination, agents lay the track, and you make the final call."
-        body="I work across the whole stack. In August 2026 I started WorkGo 2.0 again from an empty repository and laid out how it stands, and most of what a user touches today came out of that branch. Before that I wrote much of the matching service and the Go backend it now runs on. WorkGo is also one of the first two tenants on TokensBeat: Obi already works as an agent with tools and durable runs, so moving him onto Pi is a translation, not a redesign."
+        body="I work across the whole stack. In August 2026 I started WorkGo 2.0 again from an empty repository and laid out how it stands, and most of what a user touches today came out of that branch. Before that I wrote much of the matching service and the Go backend it now runs on. WorkGo is also the first tenant on TokensBeat: Obi already works as an agent with tools and durable runs, so moving him onto Pi is a translation, not a redesign."
         built={[
           b("WorkGo 2.0 web app.", "Résumés with Obi, the in-app coach; a six-step career identity wizard; Smart Match and an application tracker."),
           b("WorkGo Connector.", "OAuth plus MCP, so ChatGPT or Claude can read your own résumés when you ask them to."),
@@ -169,56 +169,12 @@ export function Features() {
       />
 
       <Feature
-        id="inclusifai"
-        num="03"
-        letter="I"
-        title="InclusifAI"
-        run="特集 I · InclusifAI"
-        lemma="The walls matter as much as the rooms."
-        kanji={["資", "資金", "funding"]}
-        spec={[
-          ["Since", "October 2025"],
-          [
-            "Where",
-            <>
-              <a href="https://www.inclusifai.com">inclusifai.com</a> · Toronto
-            </>,
-          ],
-          [
-            "What",
-            "Infrastructure that connects founders, especially women and underrepresented entrepreneurs, with funding and the organizations that support them",
-          ],
-        ]}
-        lede="Applying for a grant usually means typing the same company story into forty different forms. InclusifAI gives a founder one Funding Passport and lets it do the typing, while the funders on the other side get a cleaner way to review."
-        body="I have been the main engineer on the founder app since October 2025, and I also build the Partner Hub for funding organizations and the new public site. Founders and the organizations that fund them come in through separate doors, and the AI that scores applications never sees demographic fields. InclusifAI is the other first tenant on TokensBeat, and Aria the first tenant agent drawn for Pi."
-        built={[
-          b("Funding Passport.", "One founder profile that fills many applications, with Smart Match for grants and investors."),
-          b("Aria.", "An AI funding coach that sharpens long answers. Every edit is shown before the founder accepts it."),
-          b("Funding Autofill.", "A Chrome extension that fills application forms from the Passport."),
-          b("Partner Hub.", "Programs, intake, and weighted-rubric review. Aria pre-scores applications and never sees demographic fields."),
-          b("Data Room.", "Share links for investors, and an org wallet that keeps the lights on."),
-        ]}
-        stack={["React", "TypeScript", "Supabase", "Edge functions", "Clerk", "Azure OpenAI", "Stripe"]}
-        folio="16"
-        figs={
-          <Shot
-            bar="inclusifai.com"
-            src="/assets/img/web-inclusifai-home.webp"
-            alt="InclusifAI home page: 'Connecting underrepresented founders to the support built for them.' Two doors below, For founders and For organizations."
-          >
-            The front door, with one way in for founders and one for the organizations that fund them.
-          </Shot>
-        }
-      />
-
-      <Feature
         id="hirain"
-        num="04"
+        num="03"
         letter="H"
         title="HiRain"
         run="特集 H · HiRain"
         lemma="Choose the right representation, and the hard part becomes geometry."
-        flip
         kanji={["道", "道路", "the road"]}
         spec={[
           ["Since", "2026"],
@@ -242,17 +198,18 @@ export function Features() {
           b("Research on self-improvement.", "On ARC-AGI-3, a harness that rewrites its own playbook and a 1.5B reasoning model that retrains on its own play, read layer by layer through a Jacobian lens. The harness gained 8.8 points on unseen games, short of the 10 I set as the bar."),
         ]}
         stack={["PyTorch", "YOLO", "RT-DETR", "SAM 3", "TensorRT", "CenterPoint", "ONNX · TIDL", "Optuna", "LoRA · PEFT"]}
-        folio="20"
+        folio="16"
         figs={<HiRainFigures />}
       />
 
       <Feature
         id="awakeai"
-        num="05"
+        num="04"
         letter="A"
         title="AwakeAI"
         run="特集 A · AwakeAI"
         lemma="Decide where the data goes before you collect any."
+        flip
         kanji={["介", "介護", "care"]}
         spec={[
           ["When", "December 2020 to July 2025, co-founder"],
@@ -278,7 +235,7 @@ export function Features() {
           ),
           b("2025.", "COO from January. I also built the company website. I resigned in July."),
         ]}
-        folio="24"
+        folio="20"
         figs={
           <Shot
             bar="awakeai.ca"

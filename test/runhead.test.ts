@@ -48,7 +48,7 @@ import { Runhead } from ${src("components/Runhead.tsx")};
 try { localStorage.removeItem("s1lin-theme"); } catch {}
 document.documentElement.dataset.theme = "light";
 const root = createRoot(document.getElementById("app"));
-flushSync(() => root.render(<Runhead label="特集 · Architecture — nine lines, one proof" home="/" />));
+flushSync(() => root.render(<Runhead label="特集 · Architecture — eight lines, one proof" home="/" />));
 
 // Each :hover rule again as a .s1-hover rule, in the same layer and @media, right after it.
 const hoverize = (rules) => {
